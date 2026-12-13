@@ -8,6 +8,7 @@ interface Props {
 }
 
 const { data, caseId, caseNumber } = Astro.props;
+const scrollableNarrative = caseNumber === '02' || caseNumber === '03';
 ---
 
 <aside class:list={['case-context', { 'case-context--narrative': data.narrative }]} id={`${caseId}-overview`} aria-labelledby={`${caseId}-title`}>
@@ -18,7 +19,11 @@ const { data, caseId, caseNumber } = Astro.props;
   </header>
 
   {data.narrative ? (
-    <div class="case-context__narrative"><slot name="narrative" /></div>
+    <div
+      class="case-context__narrative"
+      tabindex={scrollableNarrative ? 0 : undefined}
+      aria-label={scrollableNarrative ? `Scrollable Case ${caseNumber} description` : undefined}
+    ><slot name="narrative" /></div>
   ) : <>
   <dl class="case-context__facts">
     <div>

@@ -16,6 +16,24 @@ if (caseRoot) {
   let caseTransitionTimer = 0;
   let caseTransitionSequence = 0;
 
+  ['02', '03'].forEach((caseNumber) => {
+    const panel = caseRoot.querySelector<HTMLElement>(`#case-panel-${caseNumber}`);
+    const context = panel?.querySelector<HTMLElement>('.case-context--narrative');
+    const board = panel?.querySelector<HTMLElement>('.workflow-board');
+    if (!context || !board) return;
+    const syncTextHeight = () => {
+      if (window.matchMedia('(max-width: 60rem)').matches) {
+        context.style.removeProperty('--case-media-height');
+        return;
+      }
+      const boardHeight = board.getBoundingClientRect().height;
+      if (boardHeight > 0) context.style.setProperty('--case-media-height', `${Math.ceil(boardHeight)}px`);
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(syncTextHeight).observe(board);
+    window.addEventListener('resize', syncTextHeight);
+    syncTextHeight();
+  });
+
   const clearCaseMotion = (panel: HTMLElement) => {
     panel.classList.remove('is-entering', 'is-leaving', 'is-leaving-active');
     panel.style.removeProperty('--case-enter-x');
