@@ -16,7 +16,7 @@ if (caseRoot) {
   let caseTransitionTimer = 0;
   let caseTransitionSequence = 0;
 
-  ['02', '03'].forEach((caseNumber) => {
+  ['02', '03', '04'].forEach((caseNumber) => {
     const panel = caseRoot.querySelector<HTMLElement>(`#case-panel-${caseNumber}`);
     const context = panel?.querySelector<HTMLElement>('.case-context--narrative');
     const board = panel?.querySelector<HTMLElement>('.workflow-board');
